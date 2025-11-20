@@ -15,9 +15,41 @@ Accept: application/json
 # Media Files
 ###############################################
 
-### List all media files
+GET {{apiBase}}/files?directory=Artists
+Accept: application/json
+
+### List all media files in root directory
 GET {{apiBase}}/files
 Accept: application/json
+
+### List files in a specific directory
+GET {{apiBase}}/files?directory=Artists
+Accept: application/json
+
+### List files in a nested directory
+GET {{apiBase}}/files?directory=Artists/artist_ruaidri
+Accept: application/json
+
+################
+# Stream
+########################
+GET {{apiBase}}/stream/Artists/artist_ruaidri/1898_702aaafd62532431fcd16a3ac971abce.webm
+Accept: video/mp4
+
+
+
+###############################################
+# Media Streaming
+###############################################
+
+### Stream media file (compatible format)
+GET {{apiBase}}/stream/sample-video.mp4
+
+### Stream media file (will transcode if incompatible)
+GET {{apiBase}}/stream/my-video.avi
+
+### Stream media file from subdirectory
+GET {{apiBase}}/stream/folder/video.mkv
 
 ###############################################
 # Media Conversion
