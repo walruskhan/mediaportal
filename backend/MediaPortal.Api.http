@@ -1,0 +1,6 @@
+@MediaPortal.Api_HostAddress = http://localhost:5128
+
+GET {{MediaPortal.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

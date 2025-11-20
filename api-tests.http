@@ -1,0 +1,57 @@
+### Media Portal API Tests
+### Base URL
+@baseUrl = http://localhost:5000
+@apiBase = {{baseUrl}}/api/media
+
+###############################################
+# Health Check
+###############################################
+
+### Get API Status
+GET {{apiBase}}/status
+Accept: application/json
+
+###############################################
+# Media Files
+###############################################
+
+### List all media files
+GET {{apiBase}}/files
+Accept: application/json
+
+###############################################
+# Media Conversion
+###############################################
+
+### Convert media file (example)
+POST {{apiBase}}/convert
+Content-Type: application/json
+
+{
+  "filePath": "sample-video.avi",
+  "targetFormat": "mp4"
+}
+
+### Convert with different format
+POST {{apiBase}}/convert
+Content-Type: application/json
+
+{
+  "filePath": "my-movie.mkv",
+  "targetFormat": "webm"
+}
+
+### Test invalid request (missing filePath)
+POST {{apiBase}}/convert
+Content-Type: application/json
+
+{
+  "targetFormat": "mp4"
+}
+
+###############################################
+# Production URL (comment out when not needed)
+###############################################
+
+# @baseUrl = https://your-production-domain.com
+# @apiBase = {{baseUrl}}/api/media
